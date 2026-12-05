@@ -55,7 +55,7 @@ Concepts that exist with weaknesses or incomplete safeguards.
 | Connection pooling | AgroLedger hardcodes `connectionLimit: 5` and DB credentials | Pool exhaustion | 04 → Connection pooling | P2 |
 | Caching / cache headers | AgroLedger reads whole ledger; Raccoon no `no-store`; TryoutSim no `Cache-Control` | No caching strategy in any project | 05 → Caching fundamentals; 03 → HTTP caching | P2 |
 
-| Retry jitter | **Fixed in Gawe `2204058`** (exponential + full jitter, `Retry-After`); measured ~72% lower peak retry bucket at 500 callers. AgroLedger never retries (wrong attribute) — still open. | Both were textbook retry bugs | 11 → Exponential backoff | Done (Gawe) / **P1** (AgroLedger) |
+| Retry jitter | **Fixed in Gawe `2204058`** (exponential + full jitter, `Retry-After`); measured ~72% lower peak retry bucket at 500 callers. **AgroLedger retry-contract mismatch fixed in `abd602b`** (`httpStatus` vs inherited `status = 400`). Neither has a permanent regression test yet. | Both were textbook retry bugs | 11 → Exponential backoff | Done (Gawe, AgroLedger) / test follow-up **P2** |
 | Task claiming without a row lock | Gawe `TaskStore` checks status then updates ([be](../project-case-studies/gawe/backend-engineering.md) §2) | Third instance of read-then-act | 06 → Race conditions | P2 |
 | Session lifetime management | Gawe's session dict never removes expired entries | Unbounded per-process state | 08 → Session management | P2 |
 
@@ -68,7 +68,7 @@ Backend concepts with no implementation evidence in any inspected project.
 |---|---|---|---|---|
 | Metrics + distributed tracing (OpenTelemetry) | All three projects are blind once deployed | 13 → Metrics / Tracing | **P1** | Instrument one service with OTel; produce one trace + one p99 dashboard |
 | Structured logging / correlation IDs | Failures cannot be reconstructed (Gawe has request-id passthrough + error logging, but no correlation into queries) | 13 → Structured logging | **P1** | Add request-id logging and a log query that answers "what happened to request X?" |
-| Timeouts, retries with backoff, circuit breakers | Only AgroLedger's LLM path touches this, and its retry is broken (`error.status` vs `httpStatus`) | 11 → Retries / Backoff / Circuit breakers | **P1** | Build a small client wrapper with timeout + jittered retry + breaker; test against a flaky fake server |
+| Timeouts, retries with backoff, circuit breakers | Gawe has timeout + jittered retry (no breaker). AgroLedger's LLM retry was broken (`error.status` vs `httpStatus`) and is **fixed in `abd602b`**; no timeouts on that path and no breaker. | 11 → Retries / Backoff / Circuit breakers | **P1** | Add a timeout + circuit breaker to AgroLedger's LLM client; test against a flaky fake server |
 | Rate limiting / load shedding | Only Raccoon's login throttle | 03 → Rate limiting | P2 | Implement token bucket + backpressure in a toy service; load-test it |
 | Message queues / event-driven patterns (outbox) | None of the three emits events | 07 → Outbox, idempotent consumers | P2 | Add an outbox table and a consumer to TryoutSim's `Notification` |
 | Cursor pagination done correctly | AgroLedger's CSV cursor is buggy | 03 → Pagination | **P1** | Fix and test cursor pagination under ties |
@@ -103,7 +103,7 @@ Recommended because they are the recurring weak points across the actual project
 
 1. **Transactions and concurrency** (04 + 06): isolation levels, lock ordering enforcement, read-then-act races — reproduces AgroLedger R1/R2 and TryoutSim submit ordering.
 2. **Observability basics** (13): structured logging, request ids, metrics — zero coverage in all three projects.
-3. **Reliability primitives** (11): timeouts, backoff, circuit breaker — the broken retry in AgroLedger shows this is worth its own topic.
+3. **Reliability primitives** (11): timeouts, backoff, circuit breaker — the broken retry in AgroLedger (since fixed) shows this is worth its own topic; the breaker remains unbuilt.
 4. **Pagination correctness** (03): the AgroLedger CSV cursor bug is a ready-made experiment.
 5. **Authentication and authorization** (08): AgroLedger's absence and Raccoon's presence form a before/after pair.
 

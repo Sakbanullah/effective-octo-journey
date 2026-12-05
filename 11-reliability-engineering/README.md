@@ -57,7 +57,7 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Incident a
 
 - Health checks: AgroLedger `GET /health` runs `SELECT 1`; no readiness/liveness split. [Architecture](../project-case-studies/agroledger/architecture.md) §4.
 - Graceful shutdown: Raccoon Coffee's `ShutdownService` vs AgroLedger's absent shutdown hooks. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).
-- Retries and backoff: **fixed in Gawe `2204058`** — exponential backoff with full jitter; see the [topic page](retry-backoff-and-jitter.md) and [experiment](../experiments/retry-backoff-jitter/README.md). AgroLedger's `AiService.withRetry` still reads `error.status` while adapters throw `httpStatus` — a retry that never fires. [AgroLedger README](../project-case-studies/agroledger/README.md) §5.
+- Retries and backoff: Gawe fixed in `2204058` (exponential backoff + full jitter; [topic page](retry-backoff-and-jitter.md), [experiment](../experiments/retry-backoff-jitter/README.md)). AgroLedger's `withRetry` retry-contract mismatch is **fixed in `abd602b`** (read `httpStatus`, not the inherited `status = 400`; [experiment](../experiments/retry-contract-mismatch-agroledger/README.md)). Both are classification/scheduling fixes; neither has a permanent regression test yet.
 - Startup failure handling: Raccoon Coffee fails fast; AgroLedger's `bootstrap()` is not awaited. [AgroLedger architecture](../project-case-studies/agroledger/architecture.md) §4.
 
 - Crash recovery: Gawe heartbeats background tasks and reaps stale ones at startup. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §2.

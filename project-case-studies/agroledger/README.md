@@ -12,6 +12,8 @@
 | [api-and-security.md](api-and-security.md) | HTTP layer, validation, auth gap, SSRF |
 | [lessons-learned.md](lessons-learned.md) | What is strong, what is weak, linked learning topics |
 
+**Update 2026-12-05:** the retry-contract defect noted at §5 is **fixed** in AgroLedger commit `abd602b` (`withRetry` now reads `httpStatus`, not the inherited `status = 400`). Full record: [Experiment — Retry contract mismatch](../../experiments/retry-contract-mismatch-agroledger/README.md).
+
 ---
 
 ## 1. Purpose

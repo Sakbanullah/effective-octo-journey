@@ -30,6 +30,13 @@ experiments/<experiment-name>/
 
 Use [templates/technical-experiment.md](../templates/technical-experiment.md).
 
+## Completed Experiments
+
+| Experiment | Project | Result |
+|---|---|---|
+| [Retry backoff with jitter](retry-backoff-jitter/README.md) | Gawe | Fixed `2204058`; peak retry bucket 500→139 at 50 ms, 500 callers |
+| [Retry contract mismatch](retry-contract-mismatch-agroledger/README.md) | AgroLedger | Fixed `abd602b`; 5/10 check cases failed before, 10/10 passed after |
+
 ## Engineering Research and Experiments
 
 The roadmap treats research and experiments as a cross-cutting activity rather than a single phase: they run alongside every domain. A list of possible experiment directions follows, to be chosen only when relevant to an active implementation.

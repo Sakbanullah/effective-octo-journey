@@ -155,7 +155,10 @@ This is listed as the current focus only as a starting point. It is marked Not S
 
 **Evidence-informed priority.** The 2026-12-05 case studies of existing projects ([project-case-studies](project-case-studies/README.md), [knowledge gaps](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md)) found that the recurring weak points are transaction and concurrency correctness, observability, and reliability primitives (timeouts, retries, breakers). These sit earliest in the practical sequence after the networking/HTTP/database foundations: the relevant domain topics are marked with a case-study link in each domain README, and the sequencing is reflected in [ROADMAP.md](ROADMAP.md#working-sequence).
 
-**Current focus (2026-12-05): retry backoff with jitter, in Gawe.** First experiment from a real project: fixed Gawe's LLM retry delay (linear, no jitter → exponential + full jitter, `Retry-After` honoured) in commit `2204058`, measured at 50 ms resolution (peak retry bucket at 500 callers: 500 → 139), and recorded as [11 → Retry backoff and jitter](11-reliability-engineering/retry-backoff-and-jitter.md) and [experiment](experiments/retry-backoff-jitter/README.md).
+**Current focus (2026-12-05): retry failure-handling, in two real projects.**
+
+1. *Scheduling* — Gawe's LLM retry delay was linear with no jitter; changed to exponential + full jitter with `Retry-After` (`2204058`). Measured at 50 ms resolution: peak retry bucket at 500 callers 500 → 139. [Topic page](11-reliability-engineering/retry-backoff-and-jitter.md) · [experiment](experiments/retry-backoff-jitter/README.md).
+2. *Classification* — AgroLedger's `withRetry` read `error.status`, which `BadRequestException` hard-codes to 400, so real 503s never retried; fixed to read `httpStatus` first (`abd602b`). [Experiment](experiments/retry-contract-mismatch-agroledger/README.md).
 
 ---
 
