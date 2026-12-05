@@ -1,0 +1,77 @@
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.local.*
+credentials.*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- Node / TypeScript ---
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+.npm/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# --- Go ---
+*.test
+*.out
+go.work.sum
+
+# --- Rust ---
+target/
+
+# --- Java / Gradle / Kotlin ---
+.gradle/
+.gradletask/
+build/
+*.class
+*.jar
+
+# --- Benchmark / experiment raw output ---
+# Keep reports and scripts; do not commit huge generated data or raw dumps.
+benchmarks/**/raw/
+benchmarks/**/*.bin
+experiments/**/data/
+experiments/**/output/
+!benchmarks/**/.gitkeep
+!experiments/**/.gitkeep
+
+# --- Containers / infra ---
+*.log
+.terraform/
+.terraform.lock.hcl
+docker-data/
+pgdata/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
