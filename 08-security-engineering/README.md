@@ -73,3 +73,7 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Any findin
 - SSRF: AgroLedger's DNS-pinning transport plus an incomplete private-range policy. [API/security](../project-case-studies/agroledger/api-and-security.md) §4.
 - Input validation vs mass assignment: AgroLedger accepts a client-supplied `Sale.status`. [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
 - Authentication absent: AgroLedger has none; TryoutSim's absence is a documented decision. Comparing all three is the best lesson. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).
+
+- CSRF: Gawe binds the token to the server-side session (header == cookie == session token, Origin + `Sec-Fetch-Site` checks, `compare_digest`). This is the reference implementation. [Gawe data](../project-case-studies/gawe/security-and-data.md) §1.
+- SSRF: Gawe classifies resolved addresses with Python's `ipaddress` (private/loopback/link-local/multicast/reserved/unspecified). [Gawe data](../project-case-studies/gawe/security-and-data.md) §1.
+- Loopback enforced by config, consent-gated cloud LLM calls, and a hashed browser-extension bearer token. [Gawe security](../project-case-studies/gawe/README.md) §5.

@@ -77,3 +77,6 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Benchmark 
 - Isolation levels: AgroLedger uses `ReadCommitted` everywhere; whether that suffices is unproven. [Gaps §D](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
 - Schema design: AgroLedger's free-string statuses vs TryoutSim's DB-enforced enums. [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
 - Prisma relations with no `onDelete` vs migration-only FK actions: Raccoon Coffee. [Database](../project-case-studies/raccoon-coffee/database-and-content.md).
+
+- Connection handling without an ORM: Gawe opens one PyMySQL connection per request in middleware, rolls back on exception, closes in `finally`, and never lets fetch workers touch it. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §2.
+- Migrations that abort startup: Gawe runs numbered SQL migrations in `lifespan` and refuses to serve on failure. [Gawe data](../project-case-studies/gawe/security-and-data.md) §3.

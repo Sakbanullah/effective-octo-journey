@@ -63,3 +63,5 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Every prof
 
 - **No project has metrics or tracing.** This is the clearest cross-project gap ([Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md)).
 - AgroLedger's `rowsUntil` loads the whole ledger into memory; the CSV cursor is a confirmed pagination defect. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §5 — a good first benchmark target.
+
+- Gawe has request-id passthrough and error logging but no metrics or tracing; it is also the only project that bounds a whole run with a global deadline. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §6.

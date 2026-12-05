@@ -68,3 +68,6 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md).
 - Request lifecycle / server-owned state: TryoutSim validates a client-sent time but ignores it; the server clock wins. [Exam workflow](../project-case-studies/tryoutsim/exam-workflow.md).
 - Pagination: AgroLedger's CSV export mixes keyset keys — a confirmed defect to study. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §5.
 - Idempotency: AgroLedger `paySettlement` retry, TryoutSim autosave upsert.
+
+- Middleware: Gawe's CSRF and DB-session middleware order (security before resource acquisition) and a 500 handler that is invoked twice by Starlette's two exception layers. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §1.
+- Input validation: Gawe uses Pydantic `ConfigDict(extra="forbid")` and bounded `Field(max_length=50)` on request models.

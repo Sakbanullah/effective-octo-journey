@@ -58,3 +58,5 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Tests adde
 - AgroLedger: zero `*.spec.ts` in `src`; behavioral checks live outside the build tree in `tempoary/backend`. [Lessons](../project-case-studies/agroledger/lessons-learned.md).
 - Raccoon Coffee: an e2e suite that fakes the very auth component a guard test should exercise, and `backend/test/` is git-ignored. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §7.
 - Rolled-back-transaction checks (AgroLedger `sawit-flow.check.ts`) are a reusable fixture pattern.
+
+- Gawe: ~45 pytest modules, with a dedicated module per security mechanism (`test_csrf.py`, `test_csrf_exemption.py`, `test_url_guard.py`, `test_consent.py`, `test_stale_tasks.py`). [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §7.

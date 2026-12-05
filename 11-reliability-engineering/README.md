@@ -59,3 +59,6 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Incident a
 - Graceful shutdown: Raccoon Coffee's `ShutdownService` vs AgroLedger's absent shutdown hooks. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).
 - Retries and backoff: AgroLedger's `AiService.withRetry` reads `error.status` while adapters throw `httpStatus` — a retry that never fires. [AgroLedger README](../project-case-studies/agroledger/README.md) §5.
 - Startup failure handling: Raccoon Coffee fails fast; AgroLedger's `bootstrap()` is not awaited. [AgroLedger architecture](../project-case-studies/agroledger/architecture.md) §4.
+
+- Crash recovery: Gawe heartbeats background tasks and reaps stale ones at startup. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §2.
+- Retry jitter: Gawe retries with `sleep(0.2 * attempts)` and no jitter. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §6.

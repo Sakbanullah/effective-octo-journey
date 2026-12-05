@@ -52,3 +52,6 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Each concu
 - Deadlocks: AgroLedger documents a lock order but never checks it — a ready-made study of why ordering must be enforced, not commented. [AgroLedger tx](../project-case-studies/agroledger/transactions-and-concurrency.md) §3.
 - Concurrent state transitions: TryoutSim writes a score before claiming the session status. [Exam workflow](../project-case-studies/tryoutsim/exam-workflow.md).
 - TryoutSim already has a concurrency test suite (`backend/test/exam-config-concurrency.test.js`) to read.
+
+- Thread pools: Gawe fans out discovery fetches to a `ThreadPoolExecutor` with a global deadline; `shutdown(wait=False, cancel_futures=True)` leaves blocked workers running. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §4.
+- Third read-then-act race: Gawe's task retry claims status without a row lock. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §2.

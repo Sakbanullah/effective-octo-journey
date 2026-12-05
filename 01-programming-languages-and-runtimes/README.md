@@ -49,3 +49,5 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md).
 
 - All three projects are Node.js services. None records event-loop behavior, GC or allocation measurements. [Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
 - Money computed in JavaScript `Number` in AgroLedger (`reports.calculator.ts`) is a concrete reason to study numeric representation. [AgroLedger db](../project-case-studies/agroledger/database-engineering.md) §6.
+
+- **First Python runtime evidence: Gawe.** FastAPI sync `def` handlers on an AnyIO thread pool, a blocking PyMySQL driver, a `ThreadPoolExecutor` used only for network I/O (the GIL is irrelevant to it). This is the concrete case for the event loop, scheduler and thread-pool topics below. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §3.
