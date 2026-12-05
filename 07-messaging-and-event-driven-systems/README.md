@@ -47,3 +47,7 @@ Event-driven systems trade one set of failures (timeouts) for another (duplicate
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md).
+
+## Project Evidence
+
+- No project emits events or uses a broker. TryoutSim's `Notification` table is the closest structure and is a natural target for an outbox experiment. [Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).

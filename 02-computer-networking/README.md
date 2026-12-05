@@ -50,3 +50,8 @@ Latency, timeouts, connection failures, and TLS errors are the most common "it w
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md).
+
+## Project Evidence
+
+- Raccoon Coffee binds loopback, trusts `X-Forwarded-For` only behind a configured proxy, and expects Nginx. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §5.
+- AgroLedger's LLM transport resolves and pins DNS addresses (SSRF defence). [API/security](../project-case-studies/agroledger/api-and-security.md) §4.

@@ -44,3 +44,8 @@ Most mysterious backend failures trace to the runtime: a GC pause showing up in 
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md).
+
+## Project Evidence
+
+- All three projects are Node.js services. None records event-loop behavior, GC or allocation measurements. [Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- Money computed in JavaScript `Number` in AgroLedger (`reports.calculator.ts`) is a concrete reason to study numeric representation. [AgroLedger db](../project-case-studies/agroledger/database-engineering.md) §6.

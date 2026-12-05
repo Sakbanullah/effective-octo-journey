@@ -51,3 +51,10 @@ Tests are the mechanism that makes change safe and refactoring possible. A codeb
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Tests added in this repository are named after the behavior they verify.
+
+## Project Evidence
+
+- TryoutSim: 27 test files including DB-backed and concurrency suites. [Database/API](../project-case-studies/tryoutsim/database-and-api.md) §5.
+- AgroLedger: zero `*.spec.ts` in `src`; behavioral checks live outside the build tree in `tempoary/backend`. [Lessons](../project-case-studies/agroledger/lessons-learned.md).
+- Raccoon Coffee: an e2e suite that fakes the very auth component a guard test should exercise, and `backend/test/` is git-ignored. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §7.
+- Rolled-back-transaction checks (AgroLedger `sawit-flow.check.ts`) are a reusable fixture pattern.

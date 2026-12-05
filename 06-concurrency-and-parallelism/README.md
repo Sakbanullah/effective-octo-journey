@@ -45,3 +45,10 @@ Concurrency bugs are the hardest category to find. They pass unit tests, pass re
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Each concurrency experiment records the run command and number of iterations so a result can be reproduced.
+
+## Project Evidence
+
+- Race conditions: AgroLedger duplicate opening balance; owner payment vs. sale cancellation. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §4.
+- Deadlocks: AgroLedger documents a lock order but never checks it — a ready-made study of why ordering must be enforced, not commented. [AgroLedger tx](../project-case-studies/agroledger/transactions-and-concurrency.md) §3.
+- Concurrent state transitions: TryoutSim writes a score before claiming the session status. [Exam workflow](../project-case-studies/tryoutsim/exam-workflow.md).
+- TryoutSim already has a concurrency test suite (`backend/test/exam-config-concurrency.test.js`) to read.

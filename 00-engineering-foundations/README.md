@@ -48,3 +48,8 @@ A fast, reliable working loop is what makes the rest of the roadmap possible. De
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). When a topic begins, record the date and move it from Not Started to In Progress or Revisiting.
+
+## Project Evidence
+
+- Configuration management: Raccoon Coffee validates configuration **before** the framework boots (`backend/src/main.ts` `validateConfig`). [Case study](../project-case-studies/raccoon-coffee/README.md).
+- Error handling: AgroLedger relies on Nest defaults with no exception filter; TryoutSim has a closed error registry (`backend/src/errors.js`). [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).

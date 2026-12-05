@@ -69,3 +69,11 @@ Incorrect transaction usage causes data corruption that is hard to detect and ex
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Benchmark comparisons follow [templates/benchmark-report.md](../templates/benchmark-report.md).
+
+## Project Evidence
+
+- Constraints: TryoutSim enforces CHECKs, append-only triggers and transition guards in migration SQL. [Database/API](../project-case-studies/tryoutsim/database-and-api.md) §2.
+- Transactions / locking: AgroLedger's settlement path locks Sale → Settlement → CreditAccount with status claims. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md).
+- Isolation levels: AgroLedger uses `ReadCommitted` everywhere; whether that suffices is unproven. [Gaps §D](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- Schema design: AgroLedger's free-string statuses vs TryoutSim's DB-enforced enums. [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- Prisma relations with no `onDelete` vs migration-only FK actions: Raccoon Coffee. [Database](../project-case-studies/raccoon-coffee/database-and-content.md).

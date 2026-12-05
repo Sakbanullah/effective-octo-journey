@@ -65,3 +65,11 @@ The tests and experiments in this domain are performed only against systems I ow
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Any finding from a security experiment is recorded privately if it affects a system I do not own.
+
+## Project Evidence
+
+- JWT, revocation without refresh tokens, session management, CSRF, cookie flags: Raccoon Coffee. [Security review](../project-case-studies/raccoon-coffee/security-review.md).
+- Password hashing: bcrypt cost 10 with an unknown-user dummy hash for timing. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §1.
+- SSRF: AgroLedger's DNS-pinning transport plus an incomplete private-range policy. [API/security](../project-case-studies/agroledger/api-and-security.md) §4.
+- Input validation vs mass assignment: AgroLedger accepts a client-supplied `Sale.status`. [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- Authentication absent: AgroLedger has none; TryoutSim's absence is a documented decision. Comparing all three is the best lesson. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).

@@ -52,3 +52,10 @@ Backend engineering is largely the management of failure. A working system is th
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Incident analyses live under the relevant project directory and are documented even when the experiment failed.
+
+## Project Evidence
+
+- Health checks: AgroLedger `GET /health` runs `SELECT 1`; no readiness/liveness split. [Architecture](../project-case-studies/agroledger/architecture.md) §4.
+- Graceful shutdown: Raccoon Coffee's `ShutdownService` vs AgroLedger's absent shutdown hooks. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).
+- Retries and backoff: AgroLedger's `AiService.withRetry` reads `error.status` while adapters throw `httpStatus` — a retry that never fires. [AgroLedger README](../project-case-studies/agroledger/README.md) §5.
+- Startup failure handling: Raccoon Coffee fails fast; AgroLedger's `bootstrap()` is not awaited. [AgroLedger architecture](../project-case-studies/agroledger/architecture.md) §4.

@@ -48,3 +48,9 @@ Architecture determines how expensive the next feature is. The failure modes are
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Every architectural decision in this repository is recorded as an ADR under the relevant project directory.
+
+## Project Evidence
+
+- Hexagonal Architecture: AgroLedger's `src/llm` (domain/application/infrastructure/interface) is real ports-and-adapters, and `src/ai` shows where it leaks. [Architecture](../project-case-studies/agroledger/architecture.md) §3.
+- Separation of concerns: all three use Nest modules or a modular router; AgroLedger's service size is the cost of thin layering. [Architecture](../project-case-studies/agroledger/architecture.md) §2.
+- Domain modeling: Raccoon Coffee's photo moderation has no transition rule; TryoutSim's session has one enforced by trigger. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).

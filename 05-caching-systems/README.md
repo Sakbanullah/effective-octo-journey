@@ -48,3 +48,8 @@ Caching changes correctness, not just speed. Most "the data is wrong sometimes" 
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md).
+
+## Project Evidence
+
+- No project has a caching strategy; Raccoon Coffee sets no `no-store` on admin responses, TryoutSim sets no `Cache-Control` at all. [Gaps §B](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- AgroLedger's financial explorer reloads the whole ledger per summary — the classic case where a cache would tempt a consistency bug. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §5.

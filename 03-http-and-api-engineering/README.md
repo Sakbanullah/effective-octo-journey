@@ -61,3 +61,10 @@ This is where most backend bugs and security issues live. An API is judged by ho
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md).
+
+## Project Evidence
+
+- Middleware: Raccoon Coffee's `JwtAuthGuard` also enforces CSRF — a guard doing two jobs. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §3.
+- Request lifecycle / server-owned state: TryoutSim validates a client-sent time but ignores it; the server clock wins. [Exam workflow](../project-case-studies/tryoutsim/exam-workflow.md).
+- Pagination: AgroLedger's CSV export mixes keyset keys — a confirmed defect to study. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §5.
+- Idempotency: AgroLedger `paySettlement` retry, TryoutSim autosave upsert.

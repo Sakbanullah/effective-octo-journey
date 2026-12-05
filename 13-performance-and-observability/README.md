@@ -58,3 +58,8 @@ Without observability, failures are diagnosed by guessing, and performance is di
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Every profiling session or load test that informs a decision is recorded as a benchmark report using [templates/benchmark-report.md](../templates/benchmark-report.md) — never as a number without its environment and method.
+
+## Project Evidence
+
+- **No project has metrics or tracing.** This is the clearest cross-project gap ([Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md)).
+- AgroLedger's `rowsUntil` loads the whole ledger into memory; the CSV cursor is a confirmed pagination defect. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md) §5 — a good first benchmark target.

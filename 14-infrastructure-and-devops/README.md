@@ -50,3 +50,9 @@ A service is only as good as its ability to be deployed, rolled back, and debugg
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Infrastructure changes that are part of a project are recorded with the project.
+
+## Project Evidence
+
+- Raccoon Coffee: `TRUST_PROXY`-gated forwarded headers, loopback binding, graceful shutdown, Next.js rewrite to the API — the most deployment-aware of the three. [Security review](../project-case-studies/raccoon-coffee/security-review.md) §5.
+- TryoutSim: single-instance lock, startup DB check, migration status check. [README](../project-case-studies/tryoutsim/README.md) §5.
+- None of the three is containerized; this is a Gaps §C item.

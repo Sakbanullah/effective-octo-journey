@@ -49,3 +49,8 @@ Most production incidents in distributed systems come from assumptions that hold
 ## Documenting a Topic
 
 Follow [templates/learning-topic.md](../templates/learning-topic.md). Raft experiments follow [templates/technical-experiment.md](../templates/technical-experiment.md).
+
+## Project Evidence
+
+- All three are single-database applications. No evidence for replication, consensus or partial failure. [Gaps §C](../project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- The closest lesson is AgroLedger's partial-write and read-then-act problems — single-node versions of the same reasoning. [Transactions](../project-case-studies/agroledger/transactions-and-concurrency.md).
