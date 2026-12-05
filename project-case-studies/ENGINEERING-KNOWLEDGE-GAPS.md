@@ -1,6 +1,6 @@
 # Engineering Knowledge Gaps
 
-Consolidated assessment across AgroLedger, TryoutSim and Raccoon Coffee, 2026-12-05. **Implementation status is not learning status.** A concept can be Verified in code — i.e. implemented and inspected — without being understood at the level needed to explain its internals, predict its failure modes and make trade-offs. The learning mapping is recorded separately per topic in the domain READMEs.
+Consolidated assessment across AgroLedger, TryoutSim, Raccoon Coffee and Gawe, 2026-12-05. **Implementation status is not learning status.** A concept can be Verified in code — i.e. implemented and inspected — without being understood at the level needed to explain its internals, predict its failure modes and make trade-offs. The learning mapping is recorded separately per topic in the domain READMEs.
 
 Format for each gap: **Topic** · Evidence · Why it matters · Learning domain · Priority · Suggested exercise.
 
@@ -30,6 +30,14 @@ Concepts with verified implementation evidence. These are candidates for **Revis
 | Graceful shutdown | Raccoon `ShutdownService` | 11 → Graceful degradation | P2 |
 | Migrations with data backfill + verification | AgroLedger SIGNAL procedure migration | 04 → Migrations | P2 |
 
+| CSRF bound to a server-side session | Gawe `validate_csrf` header==cookie==session token ([data](../project-case-studies/gawe/security-and-data.md) §1) | 08 → CSRF | P1 |
+| SSRF guard with `ipaddress` classification | Gawe `url_guard.py` blocks private/loopback/link-local/multicast/reserved after DNS | 08 → SSRF | P1 |
+| Loopback enforced in configuration | Gawe `ServerConfig.only_loopback` ([data](../project-case-studies/gawe/security-and-data.md) S1) | 00 → Configuration management | P1 |
+| Crash recovery for background tasks | Gawe heartbeat + `reap_stale` at startup ([be](../project-case-studies/gawe/backend-engineering.md) §2) | 11 → Failure handling | P2 |
+| Consent-gated external calls | Gawe `ConsentStore.require()` before every cloud LLM call | 08 → Data handling | P2 |
+| Python sync-handler/threadpool model | Gawe FastAPI routes are sync `def`; DB driver is blocking ([be](../project-case-studies/gawe/backend-engineering.md) §3) | 01 → Event loops | P1 |
+
+
 ## B. Implemented but Needs Improvement
 
 Concepts that exist with weaknesses or incomplete safeguards.
@@ -47,6 +55,11 @@ Concepts that exist with weaknesses or incomplete safeguards.
 | Connection pooling | AgroLedger hardcodes `connectionLimit: 5` and DB credentials | Pool exhaustion | 04 → Connection pooling | P2 |
 | Caching / cache headers | AgroLedger reads whole ledger; Raccoon no `no-store`; TryoutSim no `Cache-Control` | No caching strategy in any project | 05 → Caching fundamentals; 03 → HTTP caching | P2 |
 
+| Retry jitter | Gawe retries synchronise (`sleep(0.2 * attempts)`); AgroLedger never retries (wrong attribute) | Both are textbook retry bugs | 11 → Exponential backoff | **P1** |
+| Task claiming without a row lock | Gawe `TaskStore` checks status then updates ([be](../project-case-studies/gawe/backend-engineering.md) §2) | Third instance of read-then-act | 06 → Race conditions | P2 |
+| Session lifetime management | Gawe's session dict never removes expired entries | Unbounded per-process state | 08 → Session management | P2 |
+
+
 ## C. Not Yet Demonstrated
 
 Backend concepts with no implementation evidence in any inspected project.
@@ -54,7 +67,7 @@ Backend concepts with no implementation evidence in any inspected project.
 | Topic | Why it matters | Learning domain | Priority | Exercise |
 |---|---|---|---|---|
 | Metrics + distributed tracing (OpenTelemetry) | All three projects are blind once deployed | 13 → Metrics / Tracing | **P1** | Instrument one service with OTel; produce one trace + one p99 dashboard |
-| Structured logging / correlation IDs | Failures cannot be reconstructed | 13 → Structured logging | **P1** | Add request-id logging and a log query that answers "what happened to request X?" |
+| Structured logging / correlation IDs | Failures cannot be reconstructed (Gawe has request-id passthrough + error logging, but no correlation into queries) | 13 → Structured logging | **P1** | Add request-id logging and a log query that answers "what happened to request X?" |
 | Timeouts, retries with backoff, circuit breakers | Only AgroLedger's LLM path touches this, and its retry is broken (`error.status` vs `httpStatus`) | 11 → Retries / Backoff / Circuit breakers | **P1** | Build a small client wrapper with timeout + jittered retry + breaker; test against a flaky fake server |
 | Rate limiting / load shedding | Only Raccoon's login throttle | 03 → Rate limiting | P2 | Implement token bucket + backpressure in a toy service; load-test it |
 | Message queues / event-driven patterns (outbox) | None of the three emits events | 07 → Outbox, idempotent consumers | P2 | Add an outbox table and a consumer to TryoutSim's `Notification` |
@@ -78,6 +91,9 @@ Concepts that appear in implementation but need study of internals, trade-offs o
 | OS credential store | TryoutSim DPAPI | The lifetime of the credential; how the store relates to user sessions | 08 → Secrets | P3 |
 | Runtime memory/GC behavior | Node backends | Why Node lives on one thread; event-loop starvation under CPU work | 01 → Event loops / Runtime | P2 |
 | Decimal arithmetic in JS | AgroLedger computes money in `Number` | Representing money exactly; rounding policies | 04 → Schema design; 01 → Type systems | **P1** |
+
+| Python threading & the GIL | Gawe uses `ThreadPoolExecutor` for network fetches | Why it helps (I/O) and where it stops (CPU); what "async" would change | 01 → Runtime / 06 → Thread pools | **P1** |
+| FastAPI middleware ordering & exception flow | Gawe 500 handler invoked twice; CSRF formatted outside `ApiError` | Debuggability; side effects in handlers | 03 → Middleware | P2 |
 
 ---
 

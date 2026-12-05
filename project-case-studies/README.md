@@ -9,6 +9,7 @@ These are not portfolio pages. Every finding cites a file and a symbol, and the 
 | [AgroLedger](agroledger/README.md) | Financial workflows, transactional integrity, lock ordering, database constraints | Inspected · clean tree |
 | [TryoutSim](tryoutsim/README.md) | Exam workflow state machine, frozen-snapshot scoring, database guards, API layer | Inspected · ~30 files uncommitted |
 | [Raccoon Coffee](raccoon-coffee/README.md) | Authentication and revocation, CSRF, upload validation, content management | Inspected · 1 untracked file |
+| [Gawe](gawe/README.md) | Python/FastAPI runtime, session-bound CSRF, SSRF guard, crash recovery, consent-gated LLM | Inspected · 1 untracked file |
 
 Cross-project:
 
@@ -39,6 +40,7 @@ Learning status (Not Started / In Progress / Revisiting / Validated) is defined 
 | AgroLedger | Financial flows, transactions and locks (through Prisma) | **Not Started** — identified as a good source for Revisiting once study begins |
 | TryoutSim | Frozen-snapshot scoring, database guards | **Not Started** |
 | Raccoon Coffee | Authentication, revocation, upload validation | **Not Started** |
+| Gawe | Session-bound CSRF, SSRF guard, FastAPI request model, crash recovery | **Not Started** |
 
 A feature implemented in a project is practical evidence. It is not proof of mastery — see [ENGINEERING-KNOWLEDGE-GAPS.md](ENGINEERING-KNOWLEDGE-GAPS.md) for the distinction and why none of these topics is marked Validated.
 
