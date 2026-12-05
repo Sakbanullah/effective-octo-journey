@@ -55,7 +55,7 @@ Concepts that exist with weaknesses or incomplete safeguards.
 | Connection pooling | AgroLedger hardcodes `connectionLimit: 5` and DB credentials | Pool exhaustion | 04 → Connection pooling | P2 |
 | Caching / cache headers | AgroLedger reads whole ledger; Raccoon no `no-store`; TryoutSim no `Cache-Control` | No caching strategy in any project | 05 → Caching fundamentals; 03 → HTTP caching | P2 |
 
-| Retry jitter | Gawe retries synchronise (`sleep(0.2 * attempts)`); AgroLedger never retries (wrong attribute) | Both are textbook retry bugs | 11 → Exponential backoff | **P1** |
+| Retry jitter | **Fixed in Gawe `2204058`** (exponential + full jitter, `Retry-After`); measured ~72% lower peak retry bucket at 500 callers. AgroLedger never retries (wrong attribute) — still open. | Both were textbook retry bugs | 11 → Exponential backoff | Done (Gawe) / **P1** (AgroLedger) |
 | Task claiming without a row lock | Gawe `TaskStore` checks status then updates ([be](../project-case-studies/gawe/backend-engineering.md) §2) | Third instance of read-then-act | 06 → Race conditions | P2 |
 | Session lifetime management | Gawe's session dict never removes expired entries | Unbounded per-process state | 08 → Session management | P2 |
 

@@ -22,7 +22,7 @@ Definitions are in [README §6](../README.md#6-learning-priorities-and-depth).
 - [ ] **Core** — Failure modes (crash, hang, slow, partial, corrupt; how each is detected)
 - [ ] **Core** — Timeouts (connect vs read vs overall; deadlines propagated across services)
 - [ ] **Core** — Retries (which failures are retryable, retry storms, budget limits)
-- [ ] **Core** — Exponential backoff (backoff with jitter; the cost of synchronized retries)
+- [x] **Core** — Exponential backoff (backoff with jitter; the cost of synchronized retries) — **Revisiting → Implemented in Gawe** (`2204058`). See [retry-backoff-and-jitter.md](retry-backoff-and-jitter.md) and the [experiment](../experiments/retry-backoff-jitter/README.md).
 - [ ] **Core** — Circuit breakers (open/half-open/closed, what state is tracked)
 - [ ] **Core** — Bulkheads (isolating resource pools so one dependency does not starve everything)
 - [ ] **Core** — Health checks (what a health check proves and what it does not)
@@ -57,7 +57,7 @@ Follow [templates/learning-topic.md](../templates/learning-topic.md). Incident a
 
 - Health checks: AgroLedger `GET /health` runs `SELECT 1`; no readiness/liveness split. [Architecture](../project-case-studies/agroledger/architecture.md) §4.
 - Graceful shutdown: Raccoon Coffee's `ShutdownService` vs AgroLedger's absent shutdown hooks. [Matrix](../project-case-studies/PROJECT-ENGINEERING-MATRIX.md).
-- Retries and backoff: AgroLedger's `AiService.withRetry` reads `error.status` while adapters throw `httpStatus` — a retry that never fires. [AgroLedger README](../project-case-studies/agroledger/README.md) §5.
+- Retries and backoff: **fixed in Gawe `2204058`** — exponential backoff with full jitter; see the [topic page](retry-backoff-and-jitter.md) and [experiment](../experiments/retry-backoff-jitter/README.md). AgroLedger's `AiService.withRetry` still reads `error.status` while adapters throw `httpStatus` — a retry that never fires. [AgroLedger README](../project-case-studies/agroledger/README.md) §5.
 - Startup failure handling: Raccoon Coffee fails fast; AgroLedger's `bootstrap()` is not awaited. [AgroLedger architecture](../project-case-studies/agroledger/architecture.md) §4.
 
 - Crash recovery: Gawe heartbeats background tasks and reaps stale ones at startup. [Gawe backend](../project-case-studies/gawe/backend-engineering.md) §2.

@@ -155,6 +155,8 @@ This is listed as the current focus only as a starting point. It is marked Not S
 
 **Evidence-informed priority.** The 2026-12-05 case studies of existing projects ([project-case-studies](project-case-studies/README.md), [knowledge gaps](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md)) found that the recurring weak points are transaction and concurrency correctness, observability, and reliability primitives (timeouts, retries, breakers). These sit earliest in the practical sequence after the networking/HTTP/database foundations: the relevant domain topics are marked with a case-study link in each domain README, and the sequencing is reflected in [ROADMAP.md](ROADMAP.md#working-sequence).
 
+**Current focus (2026-12-05): retry backoff with jitter, in Gawe.** First experiment from a real project: fixed Gawe's LLM retry delay (linear, no jitter → exponential + full jitter, `Retry-After` honoured) in commit `2204058`, measured at 50 ms resolution (peak retry bucket at 500 callers: 500 → 139), and recorded as [11 → Retry backoff and jitter](11-reliability-engineering/retry-backoff-and-jitter.md) and [experiment](experiments/retry-backoff-jitter/README.md).
+
 ---
 
 ## 8. Progress Tracking
@@ -187,7 +189,7 @@ Every domain below is at **Not Started** as an active topic. Some of the subject
 | 08 Security Engineering | Not Started | - [ ] |
 | 09 Software Architecture | Not Started | - [ ] |
 | 10 Distributed Systems | Not Started | - [ ] |
-| 11 Reliability Engineering | Not Started | - [ ] |
+| 11 Reliability Engineering | In Progress — Exponential backoff: Implemented in Gawe `2204058` | - [ ] |
 | 12 Testing Engineering | Not Started | - [ ] |
 | 13 Performance and Observability Engineering | Not Started | - [ ] |
 | 14 Infrastructure and DevOps | Not Started | - [ ] |
@@ -208,7 +210,9 @@ Implementation evidence from the project case studies (2026-12-05) is recorded i
 
 Subjects encountered during academic study, previous projects, or independent learning that I will work through from the fundamentals to reinforce understanding and find gaps.
 
-The case studies identify the first candidates for **Revisiting** — topics the projects already implement but that still need deeper study (transactions and isolation levels, lock ordering, idempotency, JWT revocation, CSRF, upload validation). None has been marked Revisiting yet; the label is applied per domain README when study actually starts.
+The case studies identify the first candidates for **Revisiting** — topics the projects already implement but that still need deeper study (transactions and isolation levels, lock ordering, idempotency, JWT revocation, CSRF, upload validation).
+
+First topic actually revisited: **11 → Exponential backoff** (2026-12-05). Implemented in Gawe `2204058` after measuring the old behaviour; the topic page and experiment record what is understood and what remains (retry budgets, cancellation, a breaker).
 
 ---
 
