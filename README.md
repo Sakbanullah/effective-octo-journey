@@ -258,6 +258,7 @@ Work I built before this repository has been analysed from source and documented
 | AgroLedger | Backend, database, financial data integrity, lock ordering | [project-case-studies/agroledger](project-case-studies/agroledger/README.md) |
 | TryoutSim | API, exam workflows, transactional state transitions | [project-case-studies/tryoutsim](project-case-studies/tryoutsim/README.md) |
 | Raccoon Coffee | Full-stack architecture, authentication, upload security | [project-case-studies/raccoon-coffee](project-case-studies/raccoon-coffee/README.md) |
+| Gawe | Python/FastAPI runtime, CSRF, SSRF, background-job recovery | [project-case-studies/gawe](project-case-studies/gawe/README.md) |
 
 Consolidated views: [PROJECT-ENGINEERING-MATRIX.md](project-case-studies/PROJECT-ENGINEERING-MATRIX.md) and [ENGINEERING-KNOWLEDGE-GAPS.md](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md). A project implementing a feature is evidence of practical work, not of mastery; learning status in this repository is tracked separately.
 
