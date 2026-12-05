@@ -114,6 +114,15 @@ Phase 4  Production platform + cross-cutting experiments
 
 Domains 13, 12, and 08 are introduced early and deepened continuously. They are not "finish and move on" subjects.
 
+### Evidence update (2026-12-05)
+
+The [project case studies](project-case-studies/README.md) found three recurring gaps across existing work: transaction/concurrency correctness, observability, and reliability primitives. Consequences for this sequence, applied without renumbering phases:
+
+- **Observability (13)** moves from the phase-4 tail to a Phase 2 must-do, because no existing project has any metrics or tracing.
+- **Reliability (11)** primitives (timeouts, backoff, circuit breakers) are taught in Phase 3 but practised as soon as a project has an outbound dependency.
+- **Transactions and idempotency (04, 03, 06)** stay in Phases 1–2 and are marked as immediate `Revisiting` candidates; see [ENGINEERING-KNOWLEDGE-GAPS.md](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
+- **Messaging and distributed systems (07, 10)** remain Phase 3 and are not brought forward.
+
 ---
 
 ## Progress Summary

@@ -153,6 +153,8 @@ The single first recommended task is:
 
 This is listed as the current focus only as a starting point. It is marked Not Started until the work is actually done and recorded in this repository.
 
+**Evidence-informed priority.** The 2026-12-05 case studies of existing projects ([project-case-studies](project-case-studies/README.md), [knowledge gaps](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md)) found that the recurring weak points are transaction and concurrency correctness, observability, and reliability primitives (timeouts, retries, breakers). These sit earliest in the practical sequence after the networking/HTTP/database foundations: the relevant domain topics are marked with a case-study link in each domain README, and the sequencing is reflected in [ROADMAP.md](ROADMAP.md#working-sequence).
+
 ---
 
 ## 8. Progress Tracking
@@ -198,11 +200,15 @@ Topic-level checklists live in each domain README. The README-level table above 
 
 Nothing has been completed in this repository yet. This section is intentionally empty and will list only topics that have been studied, recorded, and demonstrated in this repository.
 
+Implementation evidence from the project case studies (2026-12-05) is recorded in [ENGINEERING-KNOWLEDGE-GAPS.md §A](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md). It does not mark any topic completed.
+
 ---
 
 ## 10. Topics Being Revisited
 
-Subjects encountered during academic study, previous projects, or independent learning that I will work through from the fundamentals to reinforce understanding and find gaps. Nothing has been marked Revisiting yet. Topics enter this section when review actually starts and will be tracked in the domain READMEs.
+Subjects encountered during academic study, previous projects, or independent learning that I will work through from the fundamentals to reinforce understanding and find gaps.
+
+The case studies identify the first candidates for **Revisiting** — topics the projects already implement but that still need deeper study (transactions and isolation levels, lock ordering, idempotency, JWT revocation, CSRF, upload validation). None has been marked Revisiting yet; the label is applied per domain README when study actually starts.
 
 ---
 
@@ -241,7 +247,19 @@ Projects are the place where separate mechanisms have to work together: an HTTP 
 
 The project ladder and the prerequisites that gate each project are in **[projects/](projects/README.md)**. Every substantial project documents its problem statement, requirements, architecture, technology choices, data model, API contracts, security considerations, failure scenarios, testing strategy, performance considerations, observability, trade-offs, and lessons learned, using **[templates/engineering-project.md](templates/engineering-project.md)**.
 
-No project has been started.
+No project has been started **in this repository**.
+
+### Project Case Studies
+
+Work I built before this repository has been analysed from source and documented as case studies — not as portfolio pieces, but as evidence of what is implemented and what is still to learn:
+
+| Project | Main Engineering Focus | Case Study |
+|---|---|---|
+| AgroLedger | Backend, database, financial data integrity, lock ordering | [project-case-studies/agroledger](project-case-studies/agroledger/README.md) |
+| TryoutSim | API, exam workflows, transactional state transitions | [project-case-studies/tryoutsim](project-case-studies/tryoutsim/README.md) |
+| Raccoon Coffee | Full-stack architecture, authentication, upload security | [project-case-studies/raccoon-coffee](project-case-studies/raccoon-coffee/README.md) |
+
+Consolidated views: [PROJECT-ENGINEERING-MATRIX.md](project-case-studies/PROJECT-ENGINEERING-MATRIX.md) and [ENGINEERING-KNOWLEDGE-GAPS.md](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md). A project implementing a feature is evidence of practical work, not of mastery; learning status in this repository is tracked separately.
 
 ---
 
@@ -298,6 +316,7 @@ effective-octo-journey/
 ├── 14-infrastructure-and-devops/
 │
 ├── projects/            # progressively challenging engineering projects
+├── project-case-studies/ # source-verified analyses of existing projects
 ├── benchmarks/          # reproducible benchmark reports and scripts
 ├── experiments/         # technical experiments and failure investigations
 ├── notes/               # loose working notes and scratch thinking
