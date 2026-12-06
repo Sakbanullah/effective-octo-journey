@@ -181,7 +181,7 @@ Every domain below is at **Not Started** as an active topic. Some of the subject
 
 | Domain | Status | Checkbox |
 |---|---|---|
-| 00 Engineering Foundations | Not Started | - [ ] |
+| 00 Engineering Foundations | In Progress — Git workflow: bisect, reflog, conflict reproduction | - [ ] |
 | 01 Programming Languages and Runtime Internals | Not Started | - [ ] |
 | 02 Computer Networking | Not Started | - [ ] |
 | 03 HTTP and API Engineering | Not Started | - [ ] |

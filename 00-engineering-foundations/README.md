@@ -23,7 +23,7 @@ Every topic below carries a priority badge. Definitions are in [README §6](../R
 
 - [ ] **Core** — Software engineering fundamentals (requirements, design, modularity, coupling, cohesion)
 - [ ] **Core** — Development workflow (branching, code review, change management)
-- [ ] **Core** — Git and version control (commit hygiene, history manipulation, conflict resolution, bisect, reflog)
+- [ ] **Core** — Git and version control (commit hygiene, history manipulation, conflict resolution, bisect, reflog) — [topic page](git-workflow/README.md), **In Progress**, bisect/reflog/conflict reproduced
 - [ ] **Core** — Linux command-line fundamentals (files, processes, permissions, pipes, signals, `strace`/`lsof`/`ss`)
 - [ ] **Core** — Shell scripting fundamentals (quoting, exit codes, `set -euo pipefail`, traps, idempotency)
 - [ ] **Core** — Debugging methodology (reproduce, isolate, hypothesize, test, observe; the scientific method applied to bugs)
