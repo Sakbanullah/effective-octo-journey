@@ -79,3 +79,6 @@ pgdata/
 # --- Agent instruction files (local, never committed) ---
 AGENTS.md
 CLAUDE.md
+
+# --- Generated curriculum PDFs (rebuild with curriculum/build_all.py) ---
+00-engineering-foundations/curriculum/pdf/

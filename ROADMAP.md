@@ -126,6 +126,7 @@ The [project case studies](project-case-studies/README.md) found three recurring
 ### Evidence update (2026-12-06)
 
 - **Phase 0 packet issued.** [Study packet](00-engineering-foundations/study-packets/phase-0-foundations.pdf) covers the 11 open Core topics of domain 00. It is material only; no topic page, check script or exercise has been done yet, so Phase 0 stays Not Started.
+- **Curriculum redesign issued.** [Phase 0 curriculum](00-engineering-foundations/curriculum/README.md) replaces packet v1 as the learning path (v1 kept untouched): 11 Core topic documents plus 2 Deep Dive entries in the index, answer key separate, learning order starting at Linux → Shell → Git. No exercise, selfcheck or topic page is done yet, so Phase 0 stays Not Started.
 - **Open debt from the retry round, carried but not worked:** Gawe's retry loop has no cancellation and no circuit breaker, and its retry budget is unspecified; AgroLedger's corrected retry contract is not guarded against a redeploy without migrations.
 
 ---

@@ -35,7 +35,9 @@ Every topic below carries a priority badge. Definitions are in [README §6](../R
 - [ ] **Core** — Configuration management (config sources, precedence, validation at startup)
 - [ ] **Deep Dive** — Environment management (tool versions, reproducibility, containerized dev environments)
 
-**Study packet.** [phase-0-foundations.pdf](study-packets/phase-0-foundations.pdf) covers the 11 open Core topics in this list: theory, traps, exercise specifications, and the contract each topic's `tests/selfcheck.py` must satisfy. It contains no solutions. Source is [study-packets/phase-0-foundations.md](study-packets/phase-0-foundations.md); rebuild with `python study-packets/build_pdf.py study-packets/phase-0-foundations.md`.
+**Learning path: [curriculum/](curriculum/README.md).** One document per topic, taught from first principles (L1 → L4), with guided examples, exercises, a separate [answer key](curriculum/phase-0-answers.md), and a written definition of done. Generated PDFs: `python curriculum/build_all.py` (answer key with `--answers`). Exercise numbers are the v1 numbers.
+
+**Study packet v1 (reference):** [phase-0-foundations.pdf](study-packets/phase-0-foundations.pdf), source [study-packets/phase-0-foundations.md](study-packets/phase-0-foundations.md). Kept untouched as the source record, superseded as the learning path by `curriculum/`; it contains no solutions.
 
 ## Why This Domain Matters
 
