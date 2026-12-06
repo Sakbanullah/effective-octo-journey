@@ -82,3 +82,7 @@ CLAUDE.md
 
 # --- Generated curriculum PDFs (rebuild with curriculum/build_all.py) ---
 00-engineering-foundations/curriculum/pdf/
+
+# --- One-off working files (never part of the repository content) ---
+AGENTS.md
+CLAUDE.md
