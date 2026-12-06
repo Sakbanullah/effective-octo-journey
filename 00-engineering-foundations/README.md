@@ -35,6 +35,8 @@ Every topic below carries a priority badge. Definitions are in [README §6](../R
 - [ ] **Core** — Configuration management (config sources, precedence, validation at startup)
 - [ ] **Deep Dive** — Environment management (tool versions, reproducibility, containerized dev environments)
 
+**Study packet.** [phase-0-foundations.pdf](study-packets/phase-0-foundations.pdf) covers the 11 open Core topics in this list: theory, traps, exercise specifications, and the contract each topic's `tests/selfcheck.py` must satisfy. It contains no solutions. Source is [study-packets/phase-0-foundations.md](study-packets/phase-0-foundations.md); rebuild with `python study-packets/build_pdf.py study-packets/phase-0-foundations.md`.
+
 ## Why This Domain Matters
 
 A fast, reliable working loop is what makes the rest of the roadmap possible. Debugging methodology, in particular, is a Core skill that is often listed as if it were obvious. It is not: "add a print statement and change things until the test passes" is the default, and it is the cause of most lost time in software engineering.

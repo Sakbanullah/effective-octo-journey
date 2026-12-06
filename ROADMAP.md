@@ -123,6 +123,11 @@ The [project case studies](project-case-studies/README.md) found three recurring
 - **Transactions and idempotency (04, 03, 06)** stay in Phases 1–2 and are marked as immediate `Revisiting` candidates; see [ENGINEERING-KNOWLEDGE-GAPS.md](project-case-studies/ENGINEERING-KNOWLEDGE-GAPS.md).
 - **Messaging and distributed systems (07, 10)** remain Phase 3 and are not brought forward.
 
+### Evidence update (2026-12-06)
+
+- **Phase 0 packet issued.** [Study packet](00-engineering-foundations/study-packets/phase-0-foundations.pdf) covers the 11 open Core topics of domain 00. It is material only; no topic page, check script or exercise has been done yet, so Phase 0 stays Not Started.
+- **Open debt from the retry round, carried but not worked:** Gawe's retry loop has no cancellation and no circuit breaker, and its retry budget is unspecified; AgroLedger's corrected retry contract is not guarded against a redeploy without migrations.
+
 ---
 
 ## Progress Summary
