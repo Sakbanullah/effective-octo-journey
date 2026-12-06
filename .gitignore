@@ -75,3 +75,7 @@ pgdata/
 
 # --- Jupyter ---
 .ipynb_checkpoints/
+
+# --- Agent instruction files (local, never committed) ---
+AGENTS.md
+CLAUDE.md
