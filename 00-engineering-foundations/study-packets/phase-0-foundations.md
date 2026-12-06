@@ -861,7 +861,7 @@ json file with -I: C:\Users\...\Python312\Lib\json\__init__.py
 
 Without `-I`, the import resolves to the planted file; with `-I` it resolves to the standard library.
 
-**Containerisation** is the strongest form of isolation: the image records OS, runtime, dependencies and their versions. It is amply justified only for services that actually need it; a build image can be too heavy for daily work, so make the choice from need, not fashion.
+**Containerisation** is the strongest form of isolation: the image records OS, runtime, dependencies and their versions. It is amply justified when a service depends on OS packages, kernel behaviour, or versions that must match production; otherwise a virtualenv is usually enough, so make the choice from need, not fashion.
 
 **Reproducibility record**: version of every tool plus the command used. "It worked" with no versions is not evidence.
 
