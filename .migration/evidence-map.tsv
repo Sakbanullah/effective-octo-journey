@@ -1,0 +1,158 @@
+1	Relational Database Fundamentals	Implemented	agroledger:backend/prisma/schema.prisma; tryoutsim:backend/prisma; raccoon-coffee:backend/prisma/schema.prisma; gawe:backend/src/gawe/db/migrations; bapas-oku:backend/sql/bapasoku.sql	Relational schemas in all five. AgroLedger's `Sale`/`Settlement`/`CreditAccount` model is the richest read.
+1	Database Schema Design	Needs Improvement	agroledger:backend/prisma/schema.prisma (AGRO-01 free-string status); bapas-oku:backend/model/klienModel.js (BAPAS-08 enum drift); raccoon-coffee:backend/prisma/schema.prisma (RC-02 blind status)	Three repos show the same weakness: a status column the app writes without a database constraint.
+1	Database Normalization & Denormalization	Used but Not Verified	agroledger:backend/prisma/schema.prisma (Sale snapshot fields ownershipType, commissionRatePerKg); tryoutsim:backend/prisma (SessionSnapshot)	Snapshot/duplication decisions exist (Sale ownership snapshot; TryoutSim frozen snapshot) but no design document states the normal-form trade-off; not verified as deliberate.
+1	SQL Fundamentals & Advanced Queries	Implemented	agroledger:backend/src/settlement; (see AGRO-09) agroledger:backend/src/money-transactions/money-transactions.service.ts; tryoutsim:backend/src/repositories; gawe:backend/src/gawe/db/repo.py	Parameterised SQL everywhere; Gawe writes raw SQL without an ORM; AgroLedger and TryoutSim use Prisma query builders plus `$queryRaw`.
+1	Indexing & Execution Plans	Partially Implemented	agroledger:backend/prisma/schema.prisma (@@index, @@unique); raccoon-coffee:backend/prisma/migrations (photo index); tryoutsim:backend/prisma	Indexes are declared (Workable: composite uniques, reconciliationStatus) but no execution plan was ever captured in any repo (`EXPLAIN` not found in source). The "plans" half of this topic is unexercised.
+1	Query Optimization	Used but Not Verified	agroledger:backend/src/money-transactions/money-transactions.service.ts (AGRO-09 JS over fetch-all); tryoutsim:backend/src/routes (TS-04 unpaginated); gawe:backend/src/gawe/services (GAWE pipline)	Aggregation in JS instead of SQL exists (AGRO-09); no measured query-optimisation work.
+1	ACID & Transaction Management	Needs Improvement	tryoutsim:backend/src/repositories/session.js (TS-01); agroledger:backend/src/settlements/settlements.service.ts; raccoon-coffee:backend/src/photos/photos.service.ts; gawe:backend/src/gawe/services/tasks.py (GAWE-02); bapas-oku:backend/route/registrasiKlienRoute.js `/terima`	Every repo uses transactions somewhere; TryoutSim writes the score outside one (TS-01), and AgroLedger/Raccoon/Bapas each have one path where a rule is enforced outside the transaction.
+1	Data Integrity & Constraints	Needs Improvement	tryoutsim:backend/prisma (CHECK + triggers); agroledger:backend/prisma/schema.prisma (AGRO-01/AGRO-02); bapas-oku:backend/model (BAPAS-08, BAPAS-09)	TryoutSim is the positive example (CHECK, triggers, ENABLE ALWAYS). The others rely on application checks alone.
+1	Connection Pooling	Needs Improvement	agroledger:backend/src/prisma/prisma.service.ts (connectionLimit: 5, hardcoded); gawe:backend/src/gawe/db/repo.py (per-request connection, autocommit)	Two contrasting models, neither configured or measured.
+1	Database Migrations	Implemented	agroledger:backend/prisma/migrations (11); tryoutsim:backend/prisma/migrations (5); raccoon-coffee:backend/prisma/migrations (5); gawe:backend/src/gawe/db/migrations (20); bapas-oku:backend/model/registrasiKlienModel.js (BAPAS-09)	Four repos have versioned migrations. AgroLedger's SIGNAL/backfill migration is the strongest example. Bapas does DDL in request handlers.
+1	Pagination Strategies	Partially Implemented	tryoutsim:backend/src/routes (TS-04); gawe:backend/src/gawe/api/routes (cursor); raccoon-coffee:backend/src/common/pagination-query.dto.ts	Gawe and Raccoon have cursor/offset pagination; TryoutSim's question list is unpaginated.
+1	Database Backup & Recovery	Not Found	—	No backup script, cron, policy document or restore procedure in any of the five repos. Restore has never been exercised.
+2	HTTP Fundamentals & Request Lifecycle	Implemented	tryoutsim:backend/src/http/server.js; agroledger:backend/src/main.ts; gawe:backend/src/gawe/api/app.py; raccoon-coffee:backend/src/main.ts	Three framework-based, one hand-written HTTP server (TryoutSim) — the strongest evidence for the request lifecycle.
+2	REST API Design	Implemented	agroledger:backend/src/*/*.controller.ts; tryoutsim:backend/src/routes; raccoon-coffee:backend/src/*/**.controller.ts; gawe:backend/src/gawe/api/routes; bapas-oku:backend/route	Five REST surfaces; Raccoon Coffee and TryoutSim have explicit envelopes, AgroLedger uses Nest defaults (AGRO-07).
+2	API Validation & Error Handling	Needs Improvement	agroledger:backend/src/sales/dto/create-sale.dto.ts (AGRO-01); tryoutsim:backend/src/routes/index.js; gawe:backend/src/gawe/api/errors.py; bapas-oku:backend/route (BAPAS-05-ish raw err.message)	Global validation pipes exist in AgroLedger/Raccoon/Gawe; error contracts exist in TryoutSim/Gawe; Bapas returns raw `err.message`.
+2	Middleware & Interceptors	Implemented	agroledger:backend/src/main.ts (ValidationPipe); raccoon-coffee:backend/src/uploads/upload.config.ts (interceptors); gawe:backend/src/gawe/api/app.py (CSRF middleware); bapas-oku:backend/middleware/authMiddleware.js	Four independent middleware patterns; Gawe's ordering of middleware is the most explicit.
+2	Business Logic Organization	Needs Improvement	agroledger:backend/src (large service classes); tryoutsim:backend/src/routes/index.js (shared router); gawe:backend/src/gawe/services (layered)	Gawe is the cleanest layering; AgroLedger's services hold domain + persistence.
+2	Authentication & Authorization	Needs Improvement	bapas-oku:backend/middleware/authMiddleware.js (BAPAS-01/04/07); raccoon-coffee:backend/src/auth/jwt-auth.guard.ts; gawe:backend/src/gawe/security (session); agroledger (AGRO-05 none); tryoutsim (none, deliberate)	The full range: none → deliberate none → flawed JWT → hardened JWT.
+2	Session & Token Management	Needs Improvement	bapas-oku:backend/model/userModel.js (BAPAS-03); raccoon-coffee:backend/src/auth/auth.service.ts (tokenVersion); gawe:backend/src/gawe/api/routes/session.py (GAWE-01)	Three designs, three different weaknesses.
+2	File Upload & Processing	Needs Improvement	raccoon-coffee:backend/src/uploads/upload.config.ts (magic bytes, truncation); bapas-oku:backend/route/wajibLaporRoute.js (BAPAS-12); agroledger (declared MIME only)	Raccoon Coffee is the strong positive example; Bapas the negative; AgroLedger in between.
+2	Backend Application Configuration	Needs Improvement	agroledger:backend/src/prisma/prisma.service.ts (AGRO-06); gawe:backend/src/gawe/config.py; raccoon-coffee:backend/src/config/config.validation.ts; tryoutsim (TS-06)	Gawe and Raccoon validate config and fail fast; AgroLedger hardcodes; TryoutSim's loopback guard is bypassable.
+3	Separation of Concerns	Partially Implemented	gawe:backend/src/gawe (layers api/services/db/security/llm); agroledger:backend/src/*/*.service.ts	Gawe shows real layers; AgroLedger puts domain and persistence in the same class. Partially: the projects are all small.
+3	SOLID Principles	Used but Not Verified	agroledger:backend/src/llm (hexagonal ports/adapters); gawe:backend/src/gawe/llm/providers/base.py (Protocol)	Ports-and-adapters in AgroLedger's llm module and Gawe's provider Protocol are SOLID-shaped; no deliberate application of the principles is documented or tested.
+3	Dependency Injection	Implemented	agroledger:backend/src/*/*.module.ts; raccoon-coffee:backend/src/*/*.module.ts (Nest DI); gawe:backend/src/gawe/llm/client.py (injected rng/sleep)	Two NestJS projects use the framework container; Gawe injects collaborators by constructor for testability.
+3	Layered Architecture	Partially Implemented	gawe:backend/src/gawe (api/services/db); tryoutsim:backend/src (http/repositories/domain)	Two layers exist; TryoutSim's router is shared (TS-04/global), limiting the boundaries.
+3	Modular Architecture	Partially Implemented	raccoon-coffee:backend/src/*/*.module.ts; agroledger:backend/src/*/*.module.ts	Both Nest apps are modular by framework convention; the module map is not documented anywhere.
+3	Domain Modeling	Needs Improvement	agroledger:backend/src/sales/sale-status.ts; tryoutsim:backend/src/domain; raccoon-coffee:backend/src/photos/photos.service.ts (RC-02)	TryoutSim has explicit domain modules; AgroLedger has sale-status helpers; Raccoon has no state machine for moderation.
+3	Design Patterns	Used but Not Verified	agroledger:backend/src/llm (ports/adapters); gawe:backend/src/gawe/llm/providers (factory select); tryoutsim (repository modules)	Patterns are used without being named in docs, so their application is not verified as intended.
+3	Refactoring & Technical Debt	Needs Improvement	agroledger:backend/tempoary (checks outside src); raccoon-coffee:.gitignore (RC-01); tryoutsim (BUGFIX_PROGRESS_REPORT); bapas-oku:docs/UTANG-TEKNIS.md	Each repo records debt informally (temporary dir, bugfix report, technical-debt doc, ignored tests); none tracks it with a process.
+3	Architecture Decision Records (ADR)	Partially Implemented	tryoutsim:backend/docs (ADR-009 referenced); tryoutsim:docs	TryoutSim references an ADR for loopback-only; an ADR directory/format is not present.
+4	Software Testing Fundamentals	Implemented	gawe:backend/tests (44 modules); tryoutsim:backend/test (26 files at SHA); raccoon-coffee (RC-01 ignored); agroledger (AGRO-10 none); bapas-oku (BAPAS-11 none)	Two repos test seriously, Raccoon tests locally but ships none, two don't test at all.
+4	Unit Testing	Implemented	agroledger:backend/src/**/*.check.ts; gawe:backend/tests; tryoutsim:backend/test/d2-domain.test.js	AgroLedger has colocated `.check.ts` domain checks; Gawe and TryoutSim have focused unit modules.
+4	Integration Testing	Implemented	tryoutsim:backend/test/*.db.test.js; gawe:backend/tests; raccoon-coffee (not shipped, RC-01)	DB-backed integration tests exist in TryoutSim (5 `*.db.test.js`) and Gawe.
+4	End-to-End Testing	Partially Implemented	raccoon-coffee (local e2e, untracked); tryoutsim:backend/test; bapas-oku (none)	Raccoon's e2e exists only locally; TryoutSim's is mostly API-level; Bapas has none.
+4	Mock, Stub & Fake	Implemented	gawe:backend/src/gawe/llm/providers/fake.py; gawe:backend/tests/scripted_provider.py; tryoutsim (scripts)	Gawe makes doubles first-class (fake and synthetic providers).
+4	Test Isolation	Partially Implemented	gawe:backend/src/gawe/db/repo.py (gawe_test_* schemas, drop guard); tryoutsim:backend/test; raccoon-coffee (RC-01)	Gawe's disposable-schema guard is strong; TryoutSim's DB tests need a live DB; Raccoon's suite isn't shipped.
+4	Regression Testing	Partially Implemented	gawe:backend/tests (suite exists); agroledger:backend/src/ai/ai.service.ts (no regression test for `abd602b`); tryoutsim	No repo has a documented regression-test policy; Gawe's existing suite is the only backstop.
+4	Code Coverage	Not Found	—	No coverage tool in any `package.json`/`pyproject` or CI.
+4	Code Review	Used but Not Verified	—	Commits exist in each repo; the review process itself is not recorded in any repository.
+4	Test Automation	Not Found	—	No CI in any of the five (no `.github/workflows`), so no tests run automatically.
+5	Cybersecurity Fundamentals	Implemented	gawe:backend/src/gawe/security; raccoon-coffee:backend/src/auth; bapas-oku:backend/middleware	Security code exists in three repos; the fundamentals are applied unevenly.
+5	Security Principles	Used but Not Verified	raccoon-coffee:backend/SECURITY.md; gawe:docs (SECURITY §); —	Documents state principles; the application of each is not verified.
+5	Authentication Security	Needs Improvement	bapas-oku:backend/middleware/authMiddleware.js (BAPAS-01); raccoon-coffee:backend/src/auth/auth.service.ts (timing-safe); gawe:backend/src/gawe/security/csrf.py	Contrast: Bapas fallback secret vs Raccoon's timing-safe + fail-fast.
+5	Authorization & Access Control	Needs Improvement	bapas-oku:backend/middleware/rbac.js (BAPAS-04/07); raccoon-coffee:backend/src/auth/jwt-auth.guard.ts	Bapas has RBAC with two bypasses; Raccoon has one role and guards it.
+5	SQL Injection	Implemented	agroledger:backend/src/people/people.service.ts (`$queryRawUnsafe` with `?` placeholders); tryoutsim (parameterised); gawe:backend/src/gawe/db/repo.py	No injection found. The lessons are the parameterisation styles (AgroLedger's Unsafe-but-parameterised, Gawe's `?` rewrite GAWE-05).
+5	Password Security & Hashing	Implemented	bapas-oku:backend/route/authRoute.js (bcrypt); raccoon-coffee:backend/src/auth/auth.service.ts (bcrypt + dummy hash); bapas-oku:backend/migrate_passwords.js	bcrypt everywhere; Raccoon adds timing defence. Bapas supports legacy identity.
+5	Error Classification	Needs Improvement	gawe:backend/src/gawe/api/errors.py; tryoutsim:backend/src/routes (error registry); agroledger (no filter, AGRO-07)	Gawe and TryoutSim classify errors; AgroLedger leaks defaults.
+6	Git Workflow & Branching Strategies	Implemented	—	Commit histories of all five (17 commits here, 30+ in others); branching is simple main/master.
+6	Linux Command Line for Application Operations	Implemented	foundations/git-workflow/tests/selfcheck.py	Phase 0 topic verified in this repo; operations use is unrecorded.
+6	Environment & Configuration Management	Needs Improvement	raccoon-coffee:backend/src/config; gawe:backend/src/gawe/config.py; agroledger (AGRO-06)	Gawe and Raccoon validate; AgroLedger hardcodes.
+8	N+1 Query Problem	Partially Implemented	agroledger:backend/src/sales/sales.service.ts (include settlements); raccoon-coffee:backend/src/photos/photos.service.ts	Prisma `include` patterns can cause N+1; none was measured.
+7	Reliability Fundamentals	Used but Not Verified	gawe:backend/src/gawe/llm/backoff.py; raccoon-coffee:backend/src/shutdown	Reliability work is scattered across repos.
+7	Timeout Management	Implemented	agroledger:backend/src/llm/infrastructure/guarded-transport.ts; gawe:backend/src/gawe/jobs/fetch.py; bapas-oku (none)	AgroLedger sets `request.timeoutMs`; Gawe's fetchers cap timeout and size. Bapas has no timeouts.
+7	Retry Strategies	Needs Improvement	gawe:backend/src/gawe/llm/backoff.py; agroledger:backend/src/ai/ai.service.ts (AGRO-13)	Two retry implementations: one correct (jitter), one fixed-delay.
+7	Exponential Backoff & Jitter	Implemented	gawe:backend/src/gawe/llm/backoff.py	The reference implementation: full jitter + Retry-After floor.
+7	Idempotency	Implemented	agroledger:backend/src/settlements/settlements.service.ts (cashTransactionId @unique); tryoutsim:backend/src/routes (upsert autosave); gawe:backend/src/gawe/services/discovery_service.py	Unique-key idempotency in AgroLedger; upsert in TryoutSim.
+7	Background Job Reliability	Needs Improvement	gawe:backend/src/gawe/services/tasks.py (reap_stale, heartbeat); gawe:backend/src/gawe/services/scheduler.py	Gawe has a real job lifecycle; AgroLEDGER/TryoutSim have none.
+7	Failure Handling	Needs Improvement	gawe:backend/src/gawe/api/app.py; tryoutsim (submit partial state TS-01)	Handling exists; partial-state paths exist (TS-01).
+7	Structured Logging	Not Found	agroledger (console.log); tryoutsim (console); raccoon-coffee (default Nest); gawe:backend/src/gawe/logging.py (partial)	No structured logger in four repos; Gawe has request ids and logging but no JSON sink.
+7	Metrics & Monitoring	Not Found	—	No metrics endpoint, client or exporter in any of the five (`prometheus|metrics` absent from source).
+7	Graceful Shutdown	Partially Implemented	raccoon-coffee:backend/src/shutdown/shutdown.service.ts; gawe:backend/src/gawe/api/app.py; agroledger (AGRO-11)	Raccoon and Gawe do it; AgroLedger doesn't.
+8	Performance Fundamentals	Used but Not Verified	gawe:backend/tests/tools/retry_backoff_compare.py; experiments/retry-backoff-jitter	One measurement exists (retry bucketing) in this repo; no repo has profiling.
+8	Profiling	Not Found	—	No profiler or flamegraph in any repo.
+8	Bottleneck Identification	Not Found	—	No bottleneck was measured; AGRO-09/TS-04 are suspected only.
+8	Database Performance	Needs Improvement	agroledger:backend/src/money-transactions/money-transactions.service.ts (AGRO-09)	Fetch-all-then-sum in JS; no plan capture.
+8	Caching Fundamentals	Not Found	—	No application cache (Redis or in-memory) found in any repo; only HTTP cache headers.
+8	Cache Invalidation	Not Found	—	No cache to invalidate; Raccoon sets `no-store` on admin data.
+9	Production Environment Management	Not Found	—	No production deployment exists for any of the five.
+9	Application Deployment	Not Found	—	No deployment manifest (Dockerfile, systemd, nginx config) in any repo.
+9	Production Debugging	Not Found	—	No incident record, no production access.
+9	Application Monitoring	Not Found	—	(see Metrics & Monitoring)
+9	Alerting	Not Found	—	No alert rules anywhere.
+9	Health Checks	Implemented	agroledger:backend/src/health/health.controller.ts; raccoon-coffee:backend/src/health; gawe:backend/src/gawe/api/app.py; tryoutsim (start checks)	Four repos have a health endpoint.
+9	Disaster Recovery	Not Found	—	—
+5	RBAC & Permission Design	Partially Implemented	bapas-oku:backend/middleware/rbac.js	One role map (module → roles) exists in Bapas, without tests and with two bypasses.
+5	Broken Access Control & IDOR	Needs Improvement	bapas-oku:backend/middleware/rbac.js (BAPAS-04/07); raccoon-coffee (UUIDs)	Bapas shows a real instance; Raccoon avoids IDOR by UUIDs.
+5	Cross-Site Scripting (XSS)	Used but Not Verified	raccoon-coffee:frontend (messages); bapas-oku (frontend not inspected)	No XSS-specific evidence; uploads in Bapas could become active content (BAPAS-12 notes the residual risk).
+5	Cross-Site Request Forgery (CSRF)	Implemented	gawe:backend/src/gawe/security/csrf.py; raccoon-coffee:backend/src/auth/jwt-auth.guard.ts (RC-04)	Two independent CSRF implementations; Gawe's is the more thorough.
+5	Server-Side Request Forgery (SSRF)	Needs Improvement	agroledger:backend/src/llm/domain/base-url.rules.ts (AGRO-03); gawe:backend/src/gawe/security/url_guard.py	Gawe's guard is the reference; AgroLedger's has gaps.
+5	Session & JWT Security	Needs Improvement	bapas-oku:backend/route/authRoute.js (BAPAS-01/03); raccoon-coffee:backend/src/auth/auth.service.ts; gawe:backend/src/gawe/api/routes/session.py (GAWE-01)	Three designs, three weaknesses.
+5	API Security	Needs Improvement	bapas-oku:backend/server.js (BAPAS-05 CORS); gawe:backend/src/gawe/api/app.py; raccoon-coffee:backend/src/main.ts	Bapas reflects any Origin; Gawe and Raccoon pin.
+5	Rate Limiting & Abuse Prevention	Partially Implemented	raccoon-coffee:backend/src/auth/auth.controller.ts (@Throttle); gawe:backend/src/gawe/jobs/fetch.py (HostRateLimiter); bapas-oku (none)	Raccoon throttles login/upload; Gawe rate-limits outbound hosts; Bapas has nothing.
+5	Secrets Management	Needs Improvement	bapas-oku:backend/middleware/authMiddleware.js (BAPAS-01/02); agroledger:backend/src/llm/infrastructure/aes-gcm-secret.cipher.ts; raccoon-coffee:backend/src/auth/constants.ts	A range of approaches: AES-GCM at rest, fail-fast env, and hardcoded fallbacks.
+5	Security Testing	Not Found	—	No security test suite is shipped (RC-01); Raccoon's local one is not in the repo.
+6	CI/CD Fundamentals	Not Found	—	No CI in any of the five.
+6	Docker Fundamentals	Not Found	—	No Dockerfile. Docker was not used by any repo.
+8	Redis	Not Found	—	No Redis client or usage.
+7	Circuit Breaker	Not Found	—	No breaker in any repo (prior audit notes the absence in Gawe/AgroLedger).
+7	Fault Tolerance	Not Found	—	No bulkhead/timeout-per-dependency beyond single timeouts.
+7	Graceful Degradation	Not Found	—	No degradation mode found.
+7	Distributed Tracing	Not Found	—	—
+7	Incident Investigation	Not Found	—	—
+8	Message Queues	Not Found	—	In-process scheduling only (Gawe), no broker.
+8	Vertical & Horizontal Scaling	Not Found	—	No scaling exercised; the apps are single-process.
+8	Load Testing	Not Found	—	No load test.
+8	Stress Testing	Not Found	—	No stress test.
+8	Benchmarking	Partially Implemented	experiments/retry-backoff-jitter; benchmarks/README.md	One benchmark (in this repo) with recorded numbers; none in the five projects.
+9	Log Aggregation	Not Found	—	—
+9	Resource Monitoring	Not Found	—	—
+9	Incident Management	Not Found	—	—
+9	Production Maintenance	Not Found	—	—
+6	Infrastructure as Code Fundamentals	Not Found	—	—
+6	Domain & DNS Fundamentals	Not Found	—	—
+6	TLS Certificate Management	Not Found	—	—
+5	Infrastructure Security Fundamentals	Not Found	—	—
+5	Cloud Security Fundamentals	Not Found	—	—
+1	Transaction Isolation Levels	Used but Not Verified	agroledger:backend/src/settlements/settlements.service.ts; tryoutsim:backend/src/repositories/session.js; raccoon-coffee:backend/src/photos/photos.service.ts	Every repo relies on the database's default isolation; no repo sets an isolation level explicitly or tests a phantom/lost-update case. AGRO-02 and TS-01 are the observable consequences.
+1	Locking & Concurrency Control	Partially Implemented	agroledger:backend/src/common/lock-order.ts (AGRO-08); agroledger:backend/src/settlements/settlements.service.ts (`FOR UPDATE`); tryoutsim:backend/src/repositories (`pg_advisory_lock`); gawe:backend/src/gawe/services/tasks.py (GAWE-02)	Row locks and advisory locks are used; the lock order is documented but unenforced (AGRO-08), and Gawe's lock lifetime outlives its connection (GAWE-02).
+1	Race Conditions & Deadlocks	Needs Improvement	agroledger:backend/src/money-transactions/money-transactions.service.ts (AGRO-02); tryoutsim:backend/src/repositories/session.js (TS-01); agroledger:backend/src/common/lock-order.ts (AGRO-08)	Three verified read-then-act races, one documented-but-unenforced ordering rule, no deadlock retry except the working tree.
+2	Background Jobs	Implemented	gawe:backend/src/gawe/services/tasks.py; tryoutsim:backend/src (generation jobs)	Gawe has task lifecycle, heartbeat and reaping; TryoutSim has generation jobs.
+2	API Versioning	Not Found	—	No versioned API path or header in any of the five.
+2	API Documentation	Not Found	—	No OpenAPI spec committed (Gawe serves FastAPI's generated one at runtime, but no spec is checked in or tested).
+3	Clean Architecture	Used but Not Verified	agroledger:backend/src/llm (hexagonal ports/adapters); gawe:backend/src/gawe/llm (ports)	Only the LLM layer follows ports-and-adapters; the rest of each app does not. No document claims a clean-architecture target.
+3	Domain-Driven Design Fundamentals	Used but Not Verified	tryoutsim (domain modules); agroledger:backend/src/sales (sale-status helpers)	Domain concepts exist as modules/helpers, not as aggregates, repositories or ubiquitous language in the DDD sense.
+3	Modular Monolith	Used but Not Verified	raccoon-coffee:backend/src; agroledger:backend/src (Nest modules)	Both Nest apps are single deployables with module boundaries; nobody has documented the module graph or its contracts.
+3	Event-Driven Architecture	Not Found	—	No domain events, outbox or pub/sub in any of the five.
+3	Microservices Fundamentals	Not Found	—	All five are single services.
+4	Database Testing	Implemented	tryoutsim:backend/test (5 `*.db.test.js`); gawe:backend/tests (DB-backed, disposable schemas)	Real DB-backed tests exist in two repos, including concurrency tests in TryoutSim.
+4	Concurrent Testing	Implemented	tryoutsim:backend/test (concurrency tests)	TryoutSim has explicit concurrency tests; the others do not.
+4	Contract Testing	Not Found	—	No consumer/provider contract tests.
+4	Safe Refactoring	Supporting-not-found	—	No refactoring log or before/after test evidence in any repo. (Tier Supporting: inventoried, not scored.)
+5	Threat Modeling	Not Found	—	Bapas's docs include an audit but no threat model with trust boundaries; the others have none.
+5	OWASP Top 10	Partially Implemented	bapas-oku (BAPAS-01/05/07); gawe:backend/src/gawe/security (CSRF/SSRF); raccoon-coffee:backend/src/uploads	Several categories are addressed by code, none by a deliberate checklist against OWASP.
+5	Secure File Upload	Implemented	raccoon-coffee:backend/src/uploads/upload.config.ts; bapas-oku:backend/route/wajibLaporRoute.js (BAPAS-12)	A strong example and a weak one side by side.
+5	Encryption Fundamentals	Partially Implemented	agroledger:backend/src/llm/infrastructure/aes-gcm-secret.cipher.ts; raccoon-coffee (bcrypt, JWT); gawe (keyring)	Symmetric encryption at rest (AgroLedger), hashing (all), OS keychain (Gawe). No key-rotation or KMS work.
+5	TLS/HTTPS	Used but Not Verified	agroledger:backend/src/llm/domain/base-url.rules.ts (https enforced for outbound); gawe:backend/src/gawe/security/url_guard.py	Outbound HTTPS is enforced; no repo terminates TLS itself (deployment is out of scope).
+5	Dependency Vulnerability Management	Not Found	—	No audit/lockfile scan, no Dependabot, no CI.
+6	DevOps Fundamentals	Not Found	—	No deployment, no CI, no environment automation.
+6	Docker Compose	Not Found	—	No compose file.
+6	Container Networking & Storage	Not Found	—	No containers used.
+6	GitHub Actions	Not Found	—	No `.github/workflows` in any of the five.
+6	Automated Testing Pipeline	Not Found	—	(see GitHub Actions / CI)
+6	Build & Deployment Pipeline	Not Found	—	—
+6	Development, Staging & Production Environments	Not Found	—	Only local development exists.
+6	Deployment Strategies	Not Found	—	—
+6	Rollback Strategies	Not Found	—	—
+6	Database Migration During Deployment	Not Found	—	Migrations are run by hand or at process start (Gawe runs them at startup and fails fast — the nearest evidence).
+6	Reverse Proxy	Not Found	—	Raccoon's docs *expect* Nginx but no config is in the repo.
+7	Error Classification	Implemented	gawe:backend/src/gawe/api/errors.py; tryoutsim:backend/src/routes (error registry)	Gawe has a typed error contract; TryoutSim has an error registry. AgroLedger relies on Nest defaults (AGRO-07 — filed under that ID).
+7	Transaction Recovery	Not Found	—	Gawe's task reaping recovers job state after a crash, not transactions; no two-phase or compensation evidence.
+10	Requirement Analysis	Partially Implemented	tryoutsim:docs/product/PRD.md; bapas-oku:docs/02-kebutuhan-sistem.md	TryoutSim and Bapas have PRDs/requirements documents; implementation-to-requirement traceability is not demonstrated.
+10	Functional & Non-Functional Requirements	Partially Implemented	raccoon-coffee:PROJECT_CONTEXT.md (non-goals); tryoutsim:docs/product	Non-goals and some NFRs are stated; NFRs are not measurable/verified.
+10	API Design	Implemented	raccoon-coffee:backend/src (envelope + pagination); tryoutsim:backend/src/routes; gawe:backend/src/gawe/api	Design decisions exist and differ between projects — the contrast is the material.
+10	Database Design	Needs Improvement	agroledger:backend/prisma/schema.prisma; bapas-oku:backend/sql/bapasoku.sql (constraints absent)	Design exists in each; weaknesses recorded as AGRO-01/02, BAPAS-08/09.
+10	Component Design	Used but Not Verified	gawe:backend/src/gawe (layers); tryoutsim (modules)	Component boundaries exist; no component diagram or interface contract.
+10	System Architecture Design	Used but Not Verified	—	Architecture exists as the default of the framework chosen; no repo documents an architecture.
+10	Capacity Estimation	Not Found	—	No capacity estimate in any repo.
+10	Scalability Considerations	Not Found	—	Single-process only.
+10	Consistency & Availability Trade-offs	Not Found	—	No replication or partitioning decisions were made.
+10	Multi-Tenant Architecture	Not Found	—	All five are single-tenant or single-user.
+10	Event-Driven System Design	Not Found	—	(see Event-Driven Architecture)
+10	Failure Scenario Analysis	Partially Implemented	raccoon-coffee:DEPLOYMENT_READINESS_REVIEW.md; gawe:docs; tryoutsim (submit partial-state risk TS-01)	Failure reviews exist in two repos (Raccoon's readiness review is the strongest) but no systematic failure-scenario matrix.
+10	Engineering Trade-offs	Used but Not Verified	raccoon-coffee:PROJECT_CV_INVENTORY.md; tryoutsim:docs/product	Trade-offs are mentioned in docs; not recorded as decisions with alternatives.
+10	Technical Decision Making	Used but Not Verified	tryoutsim:backend/docs (ADR reference); raccoon-coffee:REMEDIATION_PLAN.md	Decisions are made and written down informally; there is one ADR reference and no decision log.
+2	External API Integration	Implemented	agroledger:backend/src/llm/infrastructure/guarded-transport.ts; gawe:backend/src/gawe/llm/providers/openai_compatible.py; gawe:backend/src/gawe/jobs/sources	Outbound HTTP with timeouts and provider-specific adapters. Gawe's job-source adapters and AgroLedger's LLM adapters are both real integrations; AgroLedger has no size cap (AGRO-04).
+2	Webhooks	Not Found	—	No inbound webhook endpoint in any repo. The nearest concept is TryoutSim's generation-job polling, which is not a webhook.
+8	Asynchronous Processing	Implemented	gawe:backend/src/gawe/services/scheduler.py; tryoutsim:backend/src (generation jobs)	Threaded scheduler (Gawe) and long-running job generation (TryoutSim).
+9	Backup Strategy	Not Found	—	No backup script, policy or restore procedure; shares the evidence of Database Backup & Recovery.

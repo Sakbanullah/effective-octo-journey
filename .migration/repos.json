@@ -1,0 +1,7 @@
+{
+  "agroledger": {"path": "D:/agroledger", "sha": "abd602b"},
+  "tryoutsim": {"path": "D:/tryoutsim", "sha": "c304fce"},
+  "raccoon-coffee": {"path": "D:/racoon", "sha": "fd61b11"},
+  "gawe": {"path": "D:/gawe", "sha": "247b380"},
+  "bapas-oku": {"path": "D:/magang bapas/bapas-okuc-connect-clean", "sha": "25b2be4"}
+}

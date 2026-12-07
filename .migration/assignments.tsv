@@ -1,0 +1,157 @@
+1	Relational Database Fundamentals	Core	1
+1	Database Schema Design	Core	1
+1	Database Normalization & Denormalization	Supporting	1
+1	SQL Fundamentals & Advanced Queries	Core	1
+1	Indexing & Execution Plans	Core	1
+1	Query Optimization	Core	1
+1	ACID & Transaction Management	Core	1
+1	Transaction Isolation Levels	Core	2
+1	Locking & Concurrency Control	Core	2
+1	Race Conditions & Deadlocks	Core	2
+1	Data Integrity & Constraints	Core	1
+1	Connection Pooling	Core	1
+1	Database Migrations	Core	1
+1	Pagination Strategies	Core	1
+1	Database Backup & Recovery	Supporting	5
+2	HTTP Fundamentals & Request Lifecycle	Core	1
+2	REST API Design	Core	1
+2	API Validation & Error Handling	Core	1
+2	Middleware & Interceptors	Core	1
+2	Business Logic Organization	Core	1
+2	Authentication & Authorization	Core	1
+2	Session & Token Management	Core	1
+2	File Upload & Processing	Supporting	1
+2	Background Jobs	Core	2
+2	External API Integration	Core	2
+2	Webhooks	Supporting	2
+2	API Versioning	Supporting	1
+2	API Documentation	Supporting	1
+2	Backend Application Configuration	Core	1
+3	Separation of Concerns	Core	4
+3	SOLID Principles	Core	4
+3	Dependency Injection	Core	4
+3	Layered Architecture	Core	4
+3	Modular Architecture	Core	4
+3	Clean Architecture	Supporting	4
+3	Domain Modeling	Core	4
+3	Domain-Driven Design Fundamentals	Supporting	4
+3	Design Patterns	Core	4
+3	Modular Monolith	Supporting	4
+3	Event-Driven Architecture	Advanced	6
+3	Microservices Fundamentals	Advanced	6
+3	Refactoring & Technical Debt	Core	4
+3	Architecture Decision Records (ADR)	Core	4
+4	Software Testing Fundamentals	Core	1
+4	Unit Testing	Core	1
+4	Integration Testing	Core	1
+4	End-to-End Testing	Core	1
+4	Database Testing	Core	2
+4	Mock, Stub & Fake	Core	1
+4	Test Isolation	Core	1
+4	Concurrent Testing	Core	2
+4	Regression Testing	Core	1
+4	Contract Testing	Supporting	2
+4	Code Coverage	Supporting	1
+4	Code Review	Core	1
+4	Safe Refactoring	Supporting	4
+4	Test Automation	Core	1
+5	Cybersecurity Fundamentals	Core	1
+5	Security Principles	Core	1
+5	Threat Modeling	Core	3
+5	OWASP Top 10	Core	3
+5	Authentication Security	Core	1
+5	Authorization & Access Control	Core	1
+5	RBAC & Permission Design	Core	3
+5	Broken Access Control & IDOR	Core	3
+5	SQL Injection	Core	1
+5	Cross-Site Scripting (XSS)	Core	3
+5	Cross-Site Request Forgery (CSRF)	Core	3
+5	Server-Side Request Forgery (SSRF)	Core	3
+5	Password Security & Hashing	Core	1
+5	Session & JWT Security	Core	3
+5	API Security	Core	3
+5	Rate Limiting & Abuse Prevention	Supporting	3
+5	Secure File Upload	Supporting	3
+5	Secrets Management	Core	3
+5	Encryption Fundamentals	Supporting	3
+5	TLS/HTTPS	Supporting	3
+5	Dependency Vulnerability Management	Supporting	3
+5	Security Testing	Supporting	3
+5	Infrastructure Security Fundamentals	Advanced	3
+5	Cloud Security Fundamentals	Advanced	3
+6	DevOps Fundamentals	Core	5
+6	Git Workflow & Branching Strategies	Core	1
+6	Linux Command Line for Application Operations	Core	1
+6	Environment & Configuration Management	Core	1
+6	Docker Fundamentals	Core	5
+6	Docker Compose	Supporting	5
+6	Container Networking & Storage	Supporting	5
+6	CI/CD Fundamentals	Core	5
+6	GitHub Actions	Core	5
+6	Automated Testing Pipeline	Core	5
+6	Build & Deployment Pipeline	Core	5
+6	Development, Staging & Production Environments	Core	5
+6	Deployment Strategies	Supporting	5
+6	Rollback Strategies	Supporting	5
+6	Database Migration During Deployment	Supporting	5
+6	Infrastructure as Code Fundamentals	Advanced	5
+6	Reverse Proxy	Supporting	5
+6	Domain & DNS Fundamentals	Supporting	5
+6	TLS Certificate Management	Supporting	5
+7	Reliability Fundamentals	Core	2
+7	Fault Tolerance	Supporting	2
+7	Error Classification	Core	1
+7	Timeout Management	Core	2
+7	Retry Strategies	Core	2
+7	Exponential Backoff & Jitter	Core	2
+7	Idempotency	Core	2
+7	Circuit Breaker	Core	2
+7	Graceful Shutdown	Core	2
+7	Graceful Degradation	Supporting	2
+7	Background Job Reliability	Core	2
+7	Transaction Recovery	Advanced	2
+7	Failure Handling	Core	2
+7	Structured Logging	Core	2
+7	Metrics & Monitoring	Core	2
+7	Distributed Tracing	Supporting	2
+7	Incident Investigation	Supporting	2
+8	Performance Fundamentals	Core	5
+8	Profiling	Core	5
+8	Bottleneck Identification	Core	5
+8	Database Performance	Core	5
+8	N+1 Query Problem	Core	1
+8	Caching Fundamentals	Core	5
+8	Redis	Core	5
+8	Cache Invalidation	Core	5
+8	Asynchronous Processing	Core	2
+8	Message Queues	Supporting	5
+8	Load Testing	Supporting	5
+8	Stress Testing	Supporting	5
+8	Vertical & Horizontal Scaling	Supporting	5
+8	Benchmarking	Supporting	5
+9	Production Environment Management	Core	5
+9	Application Deployment	Core	5
+9	Production Debugging	Core	5
+9	Log Aggregation	Supporting	5
+9	Application Monitoring	Core	5
+9	Alerting	Core	5
+9	Health Checks	Core	5
+9	Resource Monitoring	Supporting	5
+9	Backup Strategy	Core	5
+9	Disaster Recovery	Supporting	5
+9	Incident Management	Supporting	5
+9	Production Maintenance	Supporting	5
+10	Requirement Analysis	Core	6
+10	Functional & Non-Functional Requirements	Core	6
+10	API Design	Core	6
+10	Database Design	Core	6
+10	Component Design	Core	6
+10	System Architecture Design	Core	6
+10	Capacity Estimation	Supporting	6
+10	Scalability Considerations	Supporting	6
+10	Consistency & Availability Trade-offs	Supporting	6
+10	Multi-Tenant Architecture	Advanced	6
+10	Event-Driven System Design	Advanced	6
+10	Failure Scenario Analysis	Core	6
+10	Engineering Trade-offs	Core	6
+10	Technical Decision Making	Core	6
