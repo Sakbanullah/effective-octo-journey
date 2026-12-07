@@ -29,7 +29,7 @@ Do not create nested Git repositories. Do not create empty placeholder directori
 
 ## Progress rules
 
-Status labels are defined in [README §8](README.md#8-progress-tracking).
+Status labels are defined in [README §8](README.md).
 
 - A topic is **Not Started** until work begins.
 - It moves to **In Progress** or **Revisiting** when the work actually begins, with the date recorded in the topic page.

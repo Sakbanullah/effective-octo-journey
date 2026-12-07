@@ -14,7 +14,7 @@ Topics that must be understood first, with links. If a prerequisite is not yet m
 
 ## Learning Priority
 
-**Core** / **Deep Dive** / **Advanced Exploration** / **Optional** — and one sentence on why this topic holds that priority (see [README §6](../README.md#6-learning-priorities-and-depth)).
+**Core** / **Deep Dive** / **Advanced Exploration** / **Optional** — and one sentence on why this topic holds that priority (see [README §6](../../README.md#6-learning-priorities-and-depth)).
 
 ## Core Theory
 
